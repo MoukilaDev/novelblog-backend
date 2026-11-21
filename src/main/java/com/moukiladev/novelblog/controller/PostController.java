@@ -45,5 +45,4 @@ public class PostController {
     public void deletePost(@PathVariable Long id, @AuthenticationPrincipal UserDetails currentUser) {
         postService.deleteByPostId(id, currentUser);
     }
-
 }

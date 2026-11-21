@@ -9,13 +9,13 @@ public class CreateCommentRequest {
     @NotBlank(message = "The content is required")
     private String content;
     @NotNull(message = "The id of the post is required")
-    private Long PostId;
+    private Long postId;
     //Contructors
     public CreateCommentRequest(){};
-    public CreateCommentRequest(String content, String authorName, Long PostId){
+    public CreateCommentRequest(String authorName, String content, Long postId){
         this.content = content;
         this.authorName = authorName;
-        this.PostId = PostId;
+        this.postId = postId;
     };
     //Getters and Setters
     public String getContent() {
@@ -38,10 +38,10 @@ public class CreateCommentRequest {
 
     public Long getPostId() {
 
-        return PostId;
+        return postId;
     }
     public void setPostId(Long postId) {
 
-        this.PostId = postId;
+        this.postId = postId;
     }
 }

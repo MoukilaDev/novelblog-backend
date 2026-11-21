@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Size;
 
 public class UpdatePasswordRequest {
     @NotBlank(message = "old password is required")
-    @Size(min = 8, max = 80,message = "The pastword must have at least 8 characters long")
+    @Size(min = 8, max = 80,message = "The password must have at least 8 characters long")
     private String currentPassword;
 
     @NotBlank(message = "new password is required")
@@ -23,14 +23,17 @@ public class UpdatePasswordRequest {
     }
 
     public void setCurrentPassword(String currentPassword) {
+
         this.currentPassword = currentPassword;
     }
 
     public String getNewPassword() {
+
         return newPassword;
     }
 
     public void setNewPassword(String newPassword) {
+
         this.newPassword = newPassword;
     }
 }

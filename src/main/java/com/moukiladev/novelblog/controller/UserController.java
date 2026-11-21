@@ -41,7 +41,7 @@ public class UserController {
         return userEntityService.updatePassword(dto, currentUser);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("{id}")
     public void deleteUserById(@PathVariable long id){
         userEntityService.deleteUser(id);
     }

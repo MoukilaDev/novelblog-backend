@@ -22,12 +22,12 @@ public class CategoryController {
         return categoryService.getAllCategories();
     }
 
-    @PostMapping("/category")
+    @PostMapping
     public CategoryResponse createCategory(@Valid @RequestBody CreateCategoryRequest category){
         return categoryService.createCategory(category);
     }
 
-    @PutMapping("/category/{categoryId}")
+    @PutMapping("/{categoryId}")
     public CategoryResponse updateCategory(@PathVariable Long categoryId
             ,@Valid @RequestBody UpdateCategoryRequest dto) {
         return categoryService.updateCategory(categoryId, dto);
