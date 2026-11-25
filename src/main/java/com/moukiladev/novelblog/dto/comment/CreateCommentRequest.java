@@ -2,11 +2,13 @@ package com.moukiladev.novelblog.dto.comment;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public class CreateCommentRequest {
     @NotBlank
     private String authorName;
     @NotBlank(message = "The content is required")
+    @Size(max = 2000, message = "Comments cannot exceed 2000 characters")
     private String content;
     @NotNull(message = "The id of the post is required")
     private Long postId;

@@ -10,18 +10,15 @@ public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     @NotBlank(message = "content is required")
+    @Column(length = 2000)
     private String content;
-
     @ManyToOne
     @JoinColumn(name = "userEntity_id", nullable = false)
     private UserEntity author;
-
     @ManyToOne
     @JoinColumn(name = "post_id", nullable = false)
     private Post post;
-
     //Constructors
     public Comment(){}
     public Comment(String content, Post post){

@@ -19,6 +19,7 @@ public class Post {
     private String title;
 
     @NotBlank(message = "content is required")
+    @Column(length = 50000)
     private String content;
 
     @OneToMany(mappedBy = "post", cascade = CascadeType.ALL)
