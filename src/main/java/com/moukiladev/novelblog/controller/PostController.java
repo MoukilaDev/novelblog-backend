@@ -5,8 +5,10 @@ import com.moukiladev.novelblog.dto.post.PostResponse;
 import com.moukiladev.novelblog.dto.post.UpdatePostRequest;
 import com.moukiladev.novelblog.service.PostService;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.web.PagedModel;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
@@ -20,8 +22,9 @@ public class PostController {
     }
 
     @GetMapping
-    public Page<PostResponse>getAllPosts(Pageable p){
-        return postService.getAllPosts(p);
+    public PagedModel<PostResponse> getAllPosts(@PageableDefault(size=3, sort="id", direction = Sort.Direction.DESC) Pageable p){
+        return new PagedModel<>(postService.getAllPosts(p));
+
     }
 
     @GetMapping("/{id}")
