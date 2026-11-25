@@ -5,11 +5,11 @@ import com.moukiladev.novelblog.dto.post.PostResponse;
 import com.moukiladev.novelblog.dto.post.UpdatePostRequest;
 import com.moukiladev.novelblog.service.PostService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/posts")
@@ -20,8 +20,8 @@ public class PostController {
     }
 
     @GetMapping
-    public List<PostResponse> getAllPosts(){
-        return postService.getAllPosts();
+    public Page<PostResponse>getAllPosts(Pageable p){
+        return postService.getAllPosts(p);
     }
 
     @GetMapping("/{id}")

@@ -3,14 +3,16 @@ package com.moukiladev.novelblog.service;
 import com.moukiladev.novelblog.dto.post.CreatePostRequest;
 import com.moukiladev.novelblog.dto.post.PostResponse;
 import com.moukiladev.novelblog.dto.post.UpdatePostRequest;
+import com.moukiladev.novelblog.entity.Category;
+import com.moukiladev.novelblog.entity.Post;
 import com.moukiladev.novelblog.entity.UserEntity;
 import com.moukiladev.novelblog.exception.ResourceNotFoundException;
 import com.moukiladev.novelblog.mapper.PostMapper;
-import com.moukiladev.novelblog.entity.Category;
-import com.moukiladev.novelblog.entity.Post;
 import com.moukiladev.novelblog.repository.CategoryRepository;
 import com.moukiladev.novelblog.repository.PostRepository;
 import com.moukiladev.novelblog.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -32,12 +34,10 @@ public class PostService {
         this.postMapper = postMapper;
     }
 
-    public List<PostResponse> getAllPosts(){
-        List<Post> savedPosts = postRepository.findAll();
+   public Page<PostResponse> getAllPosts(Pageable p){
+        Page<Post> savedPosts = postRepository.findAll(p);
 
-        return savedPosts.stream()
-                .map(postMapper::toPostResponse)
-                .toList();
+        return savedPosts.map(postMapper::toPostResponse);
     }
 
     public PostResponse findById(Long id){
