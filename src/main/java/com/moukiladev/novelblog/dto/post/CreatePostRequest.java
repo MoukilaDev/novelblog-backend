@@ -4,15 +4,21 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+/**
+ * DTO for creating a post
+ */
 public class CreatePostRequest {
-    @NotBlank(message = "title is required")
+
+    @NotBlank(message = "Title is required")
     private String title;
-    @NotBlank(message = "content is required")
+
+    @NotBlank(message = "Content is required")
     @Size(max = 50000, message = "Posts cannot exceed 50000 characters")
     private String content;
+
     @NotNull(message = "The id of the category is required")
     private Long categoryId;
-    //contructors
+
     public CreatePostRequest(){}
     public CreatePostRequest(String title, String content, Long categoryId){
         this.title = title;
@@ -20,7 +26,6 @@ public class CreatePostRequest {
         this.categoryId = categoryId;
     }
 
-    //Getters and Setters
     public String getTitle() {
         return title;
     }

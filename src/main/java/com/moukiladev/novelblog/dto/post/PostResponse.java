@@ -1,19 +1,24 @@
 package com.moukiladev.novelblog.dto.post;
-
+/**
+ * Represents the response contract for a post.
+ */
 public class PostResponse {
+
     private Long id;
     private String title;
+    private String categoryName;
     private String content;
-    private String author;
-    //Constructors
+    private String authorName;
+
     public PostResponse(){};
-    public PostResponse(Long id, String title, String content, String author){
+    public PostResponse(Long id, String title, String categoryName, String content, String authorName){
         this.id = id;
         this.title =title;
+        this.categoryName = categoryName;
         this.content = content;
-        this.author = author;
+        this.authorName = authorName;
     }
-    //Getters and Setters
+
     public Long getId() {
         return id;
     }
@@ -26,12 +31,22 @@ public class PostResponse {
     public void setTitle(String title) {
         this.title = title;
     }
+    public String getCategoryName() {
+        return categoryName;
+    }
+    public void setCategoryName(String categoryName) {
+        this.categoryName = categoryName;
+    }
     public String getContent() {
         return content;
     }
     public void setContent(String content) {
         this.content = content;
     }
-    public String getAuthor() { return author; }
-    public void setAuthor(String author) { this.author = author; }
+    public String getAuthorName() {
+        return authorName;
+    }
+    public void setAuthorName(String authorName) {
+        this.authorName = authorName;
+    }
 }

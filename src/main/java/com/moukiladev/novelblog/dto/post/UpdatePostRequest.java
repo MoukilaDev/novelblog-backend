@@ -3,21 +3,27 @@ package com.moukiladev.novelblog.dto.post;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+/**
+ * DTO for updating a post.
+ */
 public class UpdatePostRequest {
-    @NotBlank
+
+    @NotBlank(message = "Title is required")
     private String title;
-    @NotBlank
+
+    @NotBlank(message = "Content is required")
     private String content;
-    @NotNull
+
+    @NotNull(message = "The id of the category is required")
     private Long categoryId;
-    // Constructors
+
     public UpdatePostRequest(){};
     public UpdatePostRequest(String title, String content, Long categoryId) {
         this.title = title;
         this.content = content;
         this.categoryId = categoryId;
     }
-    // Getters and Setters
+
     public String getTitle() {
         return title;
     }
