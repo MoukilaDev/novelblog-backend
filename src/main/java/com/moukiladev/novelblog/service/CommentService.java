@@ -129,6 +129,6 @@ public class CommentService {
         Comment dbComment = commentRepository.findById(commentId)
                         .orElseThrow(() -> new ResourceNotFoundException("Comment not found"));
         //3- delete the comment
-        commentRepository.deleteById(commentId);
+        commentRepository.delete(dbComment);
     }
 }
