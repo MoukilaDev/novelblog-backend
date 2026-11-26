@@ -24,6 +24,11 @@ public class CommentController {
         return commentService.getCommentsByPostId(postId);
     }
 
+    @GetMapping("/post/{authorName}/comments/")
+    public List<CommentResponse> getCommentByAuthorName(@PathVariable String authorName){
+        return commentService.findByAuthor(authorName);
+    }
+
     @PostMapping("/comments")
     public CommentResponse createCommentById(@AuthenticationPrincipal UserDetails currentUser,
                                              @Valid @RequestBody CreateCommentRequest dto){

@@ -52,9 +52,12 @@ public class CommentService {
      * Retrieves a list of comments by author name.
      * @param authorName the name of the author to retrieve comments for.
      * @return the list of the author's comments.
+     * @throws ResourceNotFoundException if the author is not found
      */
     public List<CommentResponse> findByAuthor(String authorName){
+        //1- retrieve all comments belonging to the author
         List<Comment> dbComments = commentRepository.findAllByAuthor_Username(authorName);
+        //2- map the comments to CommentResponse objects and return them
         return dbComments.stream()
                 .map(commentMapper::toCommentResponse)
                 .toList();
