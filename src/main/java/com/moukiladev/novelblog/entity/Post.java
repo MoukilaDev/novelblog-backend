@@ -33,7 +33,6 @@ public class Post {
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
-    // Constructor
     public Post(){};
     public Post(String title, String content, UserEntity author, Category category, List<Comment> comments){
         this.title = title;
@@ -42,7 +41,7 @@ public class Post {
         this.author = author;
         this.category =category;
     }
-    // Getter and Setter
+
     public Long getId() {
         return id;
     }
