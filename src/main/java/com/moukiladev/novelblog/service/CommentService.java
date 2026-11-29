@@ -98,7 +98,7 @@ public class CommentService {
      */
     public CommentResponse updateComment(UserDetails currentUser, UpdateCommentRequest dto){
         //1- retrieve & verify the targeted comment
-        Comment requestedComment = commentRepository.findById(dto.getCommentId())
+        Comment requestedComment = commentRepository.findById(dto.getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Comment not found"));
         //2- verify the user is authorized to update the comment
         if(!requestedComment.getAuthor().getUsername().equals(currentUser.getUsername())){

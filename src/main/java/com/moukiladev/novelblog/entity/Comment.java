@@ -19,14 +19,14 @@ public class Comment {
     @ManyToOne
     @JoinColumn(name = "post_id", nullable = false)
     private Post post;
-    //Constructors
+
     public Comment(){}
-    public Comment(String content, Post post){
+    public Comment(String content, UserEntity author, Post post){
         this.content = content;
+        this.author = author;
         this.post = post;
     }
 
-    //Getters and setters
     public Long getId() {
 
         return id;
@@ -53,6 +53,7 @@ public class Comment {
     }
 
     public void setAuthor(UserEntity author) {
+
         this.author = author;
     }
 
@@ -64,5 +65,15 @@ public class Comment {
     public void setPost(Post post) {
 
         this.post = post;
+    }
+
+    @Override
+    public String toString() {
+        return "Comment{" +
+                "id=" + id +
+                ", content='" + content + '\'' +
+                ", author=" + author +
+                ", post=" + post +
+                '}';
     }
 }

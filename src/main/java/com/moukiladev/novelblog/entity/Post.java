@@ -34,10 +34,9 @@ public class Post {
     private Category category;
 
     public Post(){};
-    public Post(String title, String content, UserEntity author, Category category, List<Comment> comments){
+    public Post(String title, String content, UserEntity author, Category category){
         this.title = title;
         this.content = content;
-        this.comments = comments;
         this.author = author;
         this.category =category;
     }

@@ -43,8 +43,7 @@ public class DevDataInitializer implements CommandLineRunner {
             UserEntity adminTest = userRepository.findByUsername(adminName)
                     .orElseThrow(() -> new RuntimeException("User not found"));
             String content = "Vesta, Novaria and Kaho, encountered a S rank mercenary who's is trying to force the last one to join him around his beer. A confrontation engaged between the young waitress and the swordman.";
-            List<Comment> comments = new ArrayList<>();
-            Post newPost = new Post("Vesta Rising", content, adminTest, category, comments);
+            Post newPost = new Post("Vesta Rising", content, adminTest, category);
 
             categoryRepository.save(category);
             postRepository.save(newPost);

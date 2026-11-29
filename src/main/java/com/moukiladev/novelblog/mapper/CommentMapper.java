@@ -10,7 +10,7 @@ import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface CommentMapper {
-        @Mapping(target = "author", source = "author.username")
+        @Mapping(target = "authorName", source = "author.username")
         public CommentResponse toCommentResponse(Comment comment);
         @Mapping(target = "author", ignore = true)
         @Mapping(target = "post", ignore = true)

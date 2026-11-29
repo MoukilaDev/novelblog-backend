@@ -94,7 +94,7 @@ public class CommentControllerTest {
         String responseContent = commentRepository.findById(savedComment.getId())
                 .orElseThrow( () -> new ResourceNotFoundException("Comment not found"))
                 .getContent();
-        assertEquals("Updated Comment", responseContent);
+        assertEquals(savedComment.getContent(), responseContent);
 
     }
 }

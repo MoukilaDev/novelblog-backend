@@ -5,19 +5,23 @@ import jakarta.validation.constraints.NotNull;
 
 public class UpdateCommentRequest {
     @NotNull(message = "The id of the comment is required")
-    private Long commentId;
+    private Long id;
     @NotBlank(message = "The content is required")
     private String content;
 
     //Constructors
     public UpdateCommentRequest(){}
-    public UpdateCommentRequest(Long commentId, String content){
-        this.commentId = commentId;
+    public UpdateCommentRequest(Long id, String content){
+        this.id = id;
         this.content = content;
     }
     //Getters and Setters
-    public Long getCommentId() {
-        return commentId;
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long commentId) {
+        this.id = commentId;
     }
 
     public String getContent() {
