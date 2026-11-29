@@ -4,6 +4,7 @@ import com.moukiladev.novelblog.dto.ExceptionDtoResponse;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -35,6 +36,14 @@ public class GlobalExceptionHandler {
                 .body(dto);
     }
 
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ExceptionDtoResponse> handleHttpMessageNotReadableException(HttpMessageNotReadableException e) {
+        ExceptionDtoResponse dto = new ExceptionDtoResponse("Invalid JSON request");
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(dto);
+    }
+
     @ExceptionHandler(ResourceAlreadyExistsException.class)
     public ResponseEntity<ExceptionDtoResponse> handleResourceAlreadyExistsException
             (ResourceAlreadyExistsException e) {
@@ -51,5 +60,4 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(dto);
     }
-
 }
