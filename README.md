@@ -56,3 +56,9 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 * **Database & H2 Console:** The H2 database and its web console are enabled for the `dev` profile only and must be replaced by a persistent relational database in production.
 * **JPA Properties:** `spring.jpa.show-sql=true` and `spring.jpa.hibernate.ddl-auto=update` are configured for development convenience and must be reviewed before deploying to production.
 * **CORS Configuration:** Currently configured for local frontend development (`http://localhost:3000`); it must be updated to allow only the actual production frontend URL.
+* **Database:** The current H2 database is configured for development convenience and must be replaced by a persistent relational database in production.
+* **adminPassword.length():** Must be at least 8 characters long.
+* **show-sql**: This property is set to `true` for development convenience and must be reviewed before deploying to production.
+* **CORS**: Will be calibrated to allow only the actual production frontend URL.
+* **DevDataInitializer** must be secured, or limited to development environments.
+* **API Documentation:** Will be generated using OpenAPI/Swagger and exposed at `/api-docs`.
