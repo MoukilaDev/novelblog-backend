@@ -39,9 +39,9 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:3000"));
+        configuration.setAllowedOrigins(List.of("http://localhost:5173"));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
-        configuration.setAllowedHeaders(List.of("*"));
+        configuration.setAllowedHeaders(List.of("authorization", "content-type"));
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
@@ -54,11 +54,12 @@ public class SecurityConfig {
                                            UserDetailsService userDetailsService) throws Exception{
         JwtAuthenticationFilter jwtFilter = new JwtAuthenticationFilter(jwtService, userDetailsService);
         http
-                .csrf(csrf -> csrf.disable()) // disactivate CSRF
-                .cors(cors -> {}) // activate CORS (Cross Origin Requests)
+                .csrf(csrf -> csrf.disable())
+                // Cross origin requests
+                .cors(cors -> {cors.configurationSource(corsConfigurationSource());})
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .headers( headers -> headers.frameOptions((frame -> frame.disable())))// autorisation for H2 database call
+                .headers( headers -> headers.frameOptions((frame -> frame.disable())))
                 .authorizeHttpRequests(auth ->auth
                         .requestMatchers("/h2-console/**").authenticated()
                         .requestMatchers("/api/auth/**").permitAll()
@@ -87,7 +88,6 @@ public class SecurityConfig {
                                 "{\"message\":\"Access denied\"}"
                         );
                     })
-
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
         return (http.build());
