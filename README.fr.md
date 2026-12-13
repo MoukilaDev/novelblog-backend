@@ -1,6 +1,8 @@
 # NovelBlog API
 
-API REST sécurisée développée avec Spring Boot pour la gestion d'un blog (articles, catégories, commentaires et gestion des utilisateurs).
+*[Read in English (README.md)](./README.md)*
+
+API REST sécurisée développée avec Spring Boot pour la gestion d'un blog (articles, catégories, commentaires et gestion des utilisateurs par rôles).
 
 ## 🛠️ Stack Technique
 
@@ -15,7 +17,7 @@ API REST sécurisée développée avec Spring Boot pour la gestion d'un blog (ar
 * **Authentification & Autorisation :** Inscription, connexion avec génération de token JWT, contrôle d'accès basé sur les rôles (`USER`, `ADMIN`).
 * **Gestion des Articles (`Posts`) :** Consultation publique, création/modification/suppression réservées aux administrateurs.
 * **Catégories & Commentaires :** Organisation des articles par thèmes et système de commentaires liés aux utilisateurs.
-* **Initialisation automatique :** Création sécurisée d'un compte administrateur au démarrage et chargement de données de test en mode `dev`.
+* **Initialisation automatique :** Initialisation du compte administrateur au démarrage avec arrêt immédiat en cas d'échec, et chargement automatique de données d'exemple en mode `dev`.
 
 ## 🚀 Installation et Lancement
 
@@ -46,11 +48,16 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 | `POST` | `/api/users` | Public | Création d'un compte utilisateur |
 | `GET` | `/api/posts` | Public | Récupérer la liste des articles |
 | `POST` | `/api/posts` | `ADMIN` | Créer un nouvel article |
-| `POST` | `/api/comments` | Authentifié | Ajouter un commentaire |
+| `POST` | `/api/comments` | Authentifié | Ajouter un commentaire à un article |
 
 ## 🔒 Choix d'architecture & Limites connues (V1)
 
-* **Cycle de vie des tokens :** Pour cette V1, l'authentification repose sur un JWT simple à durée de vie courte sans système de *refresh token* ni liste noire côté serveur, afin de conserver une architecture *stateless* légère. La mise en place d'un mécanisme de *refresh tokens* et d'invalidation lors du changement de mot de passe est prévue pour la V2.
-* **Base de données & Console H2 :** La base embarquée H2 et sa console web sont activées uniquement pour le profil `dev` et devront être désactivées/remplacées par une base de données relationnelle persistante (ex. PostgreSQL ou MySQL) en production.
-* **Propriétés JPA :** Les options `spring.jpa.show-sql=true` et `spring.jpa.hibernate.ddl-auto=update` sont configurées pour faciliter le développement et devront être revues (ex. passage à `validate` avec un outil de migration comme Flyway ou Liquibase) avant la mise en production.
-* **Configuration CORS :** Actuellement configurée pour le développement frontend local (`http://localhost:3000`), elle devra être mise à jour pour autoriser uniquement l'URL réelle du frontend en production.
+* **Cycle de vie des jetons :** En V1, l'authentification repose sur un seul JWT de courte durée, sans mécanisme de renouvellement ni liste noire côté serveur, afin de conserver une architecture légère et sans état. La rotation des jetons de rafraîchissement et l'invalidation des jetons lors d'un changement de mot de passe sont prévues pour la V2.
+* **Base de données et console H2 :** La base H2 et sa console web sont activées uniquement pour le profil `dev`. En production, il faut utiliser une base de données relationnelle persistante.
+* **Propriétés JPA :** Les options `spring.jpa.show-sql=true` et `spring.jpa.hibernate.ddl-auto=update` sont configurées pour faciliter le développement et doivent être revues avant la mise en production.
+* **Configuration CORS :** Actuellement configurée pour le développement frontend local (`http://localhost:5173`), elle devra être mise à jour pour autoriser uniquement l'URL réelle du frontend en production.
+* **Base de données :** La base H2 actuelle facilite le développement et doit être remplacée par une base de données relationnelle persistante en production.
+* **`adminPassword.length()` :** Le mot de passe doit comporter au moins 8 caractères.
+* **`show-sql` :** Cette propriété est définie sur `true` pour faciliter le développement et doit être revue avant la mise en production.
+* **`DevDataInitializer`** doit être sécurisé ou limité aux environnements de développement.
+* **Documentation de l'API :** Elle sera générée avec OpenAPI/Swagger et accessible à l'adresse `/api-docs`.
